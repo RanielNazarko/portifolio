@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio - Raniel Nazarko</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/cssqall.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f9fd;
+}
+
+/* TOPO ESCURO */
+.top-bar{
+    background:#001220;
+    color:white;
+    height:60px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:24px;
+    cursor:pointer;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#8fc5ff;
+}
+
+/* BARRA COM NOME */
+.profile-bar{
+    background:#003f88;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+.profile-bar h1{
+    margin-bottom:10px;
+}
+
+.profile-bar p{
+    font-size:18px;
+}
+
+/* MENU LATERAL */
+.sidebar{
+    position:fixed;
+    top:0;
+    left:-260px;
+    width:250px;
+    height:100%;
+    background:#001220;
+    transition:.4s;
+    z-index:2000;
+    padding-top:80px;
+}
+
+.sidebar.active{
+    left:0;
+}
+
+.sidebar a{
+    display:block;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    font-size:18px;
+}
+
+.sidebar a:hover{
+    background:#003f88;
+}
+
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:28px;
+    color:white;
+    cursor:pointer;
+}
+
+/* SEÇÕES */
+.section{
+    padding:60px 8%;
+}
+
+.content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    flex-wrap:wrap;
+}
+
+.content img{
+    width:350px;
+    height:350px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.text{
+    flex:1;
+    min-width:300px;
+}
+
+.text h2{
+    margin-bottom:20px;
+    color:#003f88;
+    font-size:36px;
+}
+
+.text p{
+    line-height:1.8;
+    font-size:30px;
+}
+
+/* CERTIFICADOS */
+#certificados{
+    background:white;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:40px;
+    color:#003f88;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.card{
+    width:320px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:5000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.8);
+}
+
+.modal-content{
+    background:white;
+    width:90%;
+    max-width:900px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.modal-content img{
+    width:100%;
+    max-height:500px;
+    object-fit:contain;
+    margin-bottom:20px;
+}
+
+.modal-close{
+    float:right;
+    font-size:30px;
+    cursor:pointer;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:#003f88;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.btn:hover{
+    background:#002b5c;
+}
+
+/* RODAPÉ */
+footer{
+    background:#001220;
+    color:white;
+    text-align:center;
+    padding:25px;
+
+    display:flex;
+    justify-content:center;
+    gap:50px;
+
+    align-items:center;
+}
+
+footer p{
+    margin:8px 0;
+}
+
+/* RESPONSIVO */
+@media(max-width:800px){
+
+.content{
+    flex-direction:column;
+}
+
+.content.reverse{
+    flex-direction:column-reverse;
+}
+
+.content img{
+    width:100%;
+    max-width:350px;
+    height:auto;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU LATERAL -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="close-btn" onclick="closeMenu()">
+✕
+</div>
+
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#certificados" onclick="closeMenu()">Certificados</a>
+
+</div>
+
+<!-- TOPO -->
+
+<header class="top-bar">
+
+<div class="logo" onclick="openMenu()">
+☰
+</div>
+
+<nav class="nav-links">
+<a href="#home">Home</a>
+<a href="#certificados">Certificados</a>
+</nav>
+
+</header>
+
+<!-- NOME -->
+
+<section class="profile-bar" id="home">
+
+<h1>RANIEL DE JESUS NAZARKO</h1>
+
+<p>Estudante do curso Técnico em Desenvolvimento de Sistemas</p>
+
+</section>
+
+<!-- SOBRE -->
+
+<section class="section">
+
+<div class="content">
+
+<img src="programacao.jpg" alt="Programação">
+
+<div class="text">
+
+<h2>Sobre Mim</h2>
+
+<p>
+Olá! Meu nome é Raniel de Jesus Nazarko
+tenho 16 anos e atualmente estou cursando o 2º ano do Ensino Médio juntamente com o curso Técnico em Desenvolvimento de Sistemas.
+</p>
+
+<br>
+
+<p>
+Pretendo futuramente cursar Engenharia de Software e construir uma carreira na área da tecnologia.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HOBBIES -->
+
+<section class="section">
+
+<div class="content reverse">
+
+<div class="text">
+
+<h2>Hobbies</h2>
+
+<p>
+Gosto de praticar diversos esportes como tênis de mesa, basquete, queimada e vôlei, entre todos eles, o vôlei é o meu esporte favorito.
+</p>
+
+<br>
+
+
+
+</div>
+
+<img src="volei.jpg" alt="Vôlei">
+
+</div>
+
+</section>
+
+<!-- CERTIFICADOS -->
+
+<section class="section" id="certificados">
+
+<h2 class="titulo">Meus Certificados</h2>
+
+<div class="cards">
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado1.jpg',
+'Agrinho : crie seu projeto e se destaque',
+)">
+<img src="certificado1.jpg">
+<div class="card-content">
+<h3>Agrinho: crie seu projeto e se destaque</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado2.jpg',
+'Arquitetura de computadores: por trás de como seu programa funciona',
+)">
+<img src="certificado2.jpg">
+<div class="card-content">
+<h3>Arquitetura de computadores: por trás de como seu programa funciona</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado3.jpg',
+'Autômatos: criando uma simulação de um Robô em Marte',
+)">
+<img src="certificado3.jpg">
+<div class="card-content">
+<h3>Autômatos: criando uma simulação de um Robô em Marte
+</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado4.jpg',
+'BI com Excel: criando bancos de dados com planilhas',
+)">
+<img src="certificado4.jpg">
+<div class="card-content">
+<h3>BI com Excel: criando bancos de dados com planilhas</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado5.jpg',
+'C: avançando na linguagem',
+)">
+<img src="certificado5.jpg">
+<div class="card-content">
+<h3>C: avançando na linguagem</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado6.jpg',
+'C: conhecendo a Linguagem das Linguagens',
+)">
+<img src="certificado6.jpg">
+<div class="card-content">
+<h3>C: conhecendo a Linguagem das Linguagens</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado7.jpg',
+'Começando em Programação: carreira e primeiros passos'
+)">
+<img src="certificado7.jpg">
+<div class="card-content">
+<h3>Começando em Programação: carreira e primeiros passos</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado8.jpg',
+'Decomposição: desenvolvendo um quiz sobre reciclagem'
+)">
+<img src="certificado8.jpg">
+<div class="card-content">
+<h3>Decomposição: desenvolvendo um quiz sobre reciclagem</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado9.jpg',
+'Git e GitHub: compartilhando e colaborando em projetos'
+)">
+<img src="certificado9.jpg">
+<div class="card-content">
+<h3>Git e GitHub: compartilhando e colaborando em projetos</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado10.jpg',
+'Introdução à computação: navegando pelo mundo digital'
+)">
+<img src="certificado10.jpg">
+<div class="card-content">
+<h3>Introdução à computação: navegando pelo mundo digital</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado11.jpg',
+'Linguagem de programação: criando projetos artísticos com JavaScript'
+)">
+<img src="certificado11.jpg">
+<div class="card-content">
+<h3>Linguagem de programação: criando projetos artísticos com JavaScript</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado12.jpg',
+'Linux: gerenciando diretórios, arquivos, permissões e processos'
+)">
+<img src="certificado12.jpg">
+<div class="card-content">
+<h3>Linux: gerenciando diretórios, arquivos, permissões e processos</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado13.jpg',
+'Listas: criando o seu jogo de cartas com listas e padrões'
+)">
+<img src="certificado13.jpg">
+<div class="card-content">
+<h3>Listas: criando o seu jogo de cartas com listas e padrões</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado14.jpg',
+'Lógica de programação: comece em lógica com o jogo Pong e JavaScript'
+)">
+<img src="certificado14.jpg">
+<div class="card-content">
+<h3>Lógica de programação: comece em lógica com o jogo Pong e JavaScript</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado15.jpg',
+'Lógica de programação: mergulhe em programação com JavaScript'
+)">
+<img src="certificado15.jpg">
+<div class="card-content">
+<h3>Lógica de programação: mergulhe em programação com JavaScript</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado16.jpg',
+'Minha janela: programando seu mundo'
+)">
+<img src="certificado16.jpg">
+<div class="card-content">
+<h3>Minha janela: programando seu mundo</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado17.jpg',
+'Ordenando listas: brincando com dados estatísticos'
+)">
+<img src="certificado17.jpg">
+<div class="card-content">
+<h3>Ordenando listas: brincando com dados estatísticos</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado18.jpg',
+'Praticando Python: condicionais if, elif e else'
+)">
+<img src="certificado18.jpg">
+<div class="card-content">
+<h3>Praticando Python: condicionais if, elif e else</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado19.jpg',
+'Praticando Python: laços for e while'
+)">
+<img src="certificado19.jpg">
+<div class="card-content">
+<h3>Praticando Python: laços for e while</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado20.jpg',
+'Projetos com programação: gerador inteligente de artigos'
+)">
+<img src="certificado20.jpg">
+<div class="card-content">
+<h3>Projetos com programação: gerador inteligente de artigos</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado21.jpg',
+'Scratch 3: recursos avançados de um jogo 2D - parte 2'
+)">
+<img src="certificado21.jpg">
+<div class="card-content">
+<h3>Scratch 3: recursos avançados de um jogo 2D - parte 2</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado22.jpg',
+'Scratch: arte generativa'
+)">
+<img src="certificado22.jpg">
+<div class="card-content">
+<h3>Scratch: arte generativa</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado23.jpg',
+'Scratch: Programando seu jogo 2D Parte 1'
+)">
+<img src="certificado23.jpg">
+<div class="card-content">
+<h3>Scratch: Programando seu jogo 2D Parte 1</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado24.jpg',
+'Troco 1: O jogo da venda'
+)">
+<img src="certificado24.jpg">
+<div class="card-content">
+<h3>Troco 1: O jogo da venda</h3>
+</div>
+</div>
+
+<div class="card"
+onclick="abrirCertificado(
+'certificado25.jpg',
+'Troco 2: Desafios com decimais na computação'
+)">
+<img src="certificado25.jpg">
+<div class="card-content">
+<h3>Troco 2: Desafios com decimais na computação</h3>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="modal-close"
+onclick="fecharModal()">
+✕
+</span>
+
+<img id="modalImagem">
+
+<h2 id="modalTitulo"></h2>
+
+<p id="modalDescricao"></p>
+
+</div>
+
+</div>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+<p>WhatsApp (42) 99818-2778</p>
+
+<p>Instagram
+<a href="https://www.instagram.com/raniel_nazarko" target="_blank">
+@raniel_nazarko
+</a>
+</p>
+</footer>
+
+<script>
+
+function openMenu(){
+    document.getElementById("sidebar")
+    .classList.add("active");
+}
+
+function closeMenu(){
+    document.getElementById("sidebar")
+    .classList.remove("active");
+}
+
+function abrirCertificado(
+imagem,
+titulo,
+){
+
+document.getElementById("modalImagem").src=imagem;
+document.getElementById("modalTitulo").innerText=titulo;
+
+document.getElementById("modal").style.display="block";
+
+}
+
+function fecharModal(){
+document.getElementById("modal").style.display="none";
+}
+
+window.onclick=function(event){
+
+const modal=
+document.getElementById("modal");
+
+if(event.target==modal){
+modal.style.display="none";
+}
+
+}
+
+</script>
+
+</body>
+</html>
